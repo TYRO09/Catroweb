@@ -5,8 +5,10 @@ import '@material/web/textfield/filled-text-field.js'
 import '@material/web/fab/fab.js'
 import '../Components/FullscreenListModal'
 import { CustomTranslationApi } from '../Api/CustomTranslationApi'
+import { app } from '../bootstrap'
 import { escapeAttr, escapeHtml } from '../Components/HtmlEscape'
 import { prepareImageFileForUpload, readFileAsDataUrl } from '../Components/ImageUploadHelper'
+import ProjectStealController from '../controllers/project/steal_controller'
 import { updatePictureSources } from '../Layout/ImageVariants'
 import { SnackbarDuration, showSnackbar } from '../Layout/Snackbar'
 import { TranslateComments } from '../Translate/TranslateComments'
@@ -25,6 +27,8 @@ import { ProjectName } from './ProjectName'
 import './RemixGraphInline'
 
 import './ProjectPage.css'
+
+app.register('project--steal', ProjectStealController)
 
 const projectElement = document.querySelector('.js-project')
 const projectDescriptionCreditsElement = document.querySelector('.js-project-description-credits')

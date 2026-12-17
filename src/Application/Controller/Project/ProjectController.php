@@ -16,6 +16,7 @@ use App\Project\Upload\ResumableUploadStore;
 use App\Storage\ScreenshotRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -143,6 +144,29 @@ class ProjectController extends AbstractController
       'project' => $project,
       'are_replies' => true,
     ]);
+  }
+
+  #[Route(path: '/project/{id}/steal', name: 'project_steal', methods: ['POST'])]
+  public function stealProject(string $id): JsonResponse
+  {
+    $user = $this->getUser();
+    if (!$user instanceof User) {
+      return new JsonResponse(['error' => 'You must be logged in'], Response::HTTP_UNAUTHORIZED);
+    }
+
+    $project = $this->project_manager->findProjectIfVisibleToCurrentUser($id);
+    if (!$project instanceof Project) {
+      return new JsonResponse(['error' => 'Project not found'], Response::HTTP_NOT_FOUND);
+    }
+
+    if ($project->getUser() === $user) {
+      return new JsonResponse(['error' => 'You already own this project'], Response::HTTP_BAD_REQUEST);
+    }
+
+    $project->setUser($user);
+    $this->project_manager->save($project);
+
+    return new JsonResponse(['success' => true]);
   }
 
   protected function redirectToIndexOnError(): RedirectResponse

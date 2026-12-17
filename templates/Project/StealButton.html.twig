@@ -1,0 +1,14 @@
+{% if app.user and not my_project|default(false) %}
+  <button id="btn-steal-project{{ suffix|default('') }}"
+          class="btn btn-danger btn-download"
+          data-controller="project--steal"
+          data-action="click->project--steal#steal"
+          data-project--steal-url-value="{{ path('project_steal', {id: project.id}) }}"
+          data-trans-confirm-title="Steal this project?"
+          data-trans-confirm-text="This will transfer ownership to you."
+          data-trans-success="Project stolen successfully!"
+          data-trans-error="Failed to steal project.">
+    <i class="material-icons">front_hand</i>
+    Steal Project
+  </button>
+{% endif %}
